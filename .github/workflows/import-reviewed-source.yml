@@ -1,0 +1,237 @@
+name: Import reviewed Goldbach20 source
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: import-reviewed-goldbach20-source
+  cancel-in-progress: false
+jobs:
+  import-reviewed-source:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'aoeas420/goldbach20-lean' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Check out main
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: main
+        fetch-depth: 1
+        persist-credentials: true
+    - name: Verify archive and restore the exact reviewed source
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PY_RESTORE'
+        import base64
+        import hashlib
+        import io
+        import json
+        import lzma
+        import os
+        from pathlib import Path, PurePosixPath
+        import re
+        import subprocess
+        import tarfile
+        import tempfile
+
+        EXPECTED_REPOSITORY = "aoeas420/goldbach20-lean"
+        EXPECTED_ARCHIVE_SHA256 = "9f9774705f09b97c49b3133bc188032737a8ce32449bacf8aaae1a9ca437bc36"
+        EXPECTED_LEAN_SHA256 = "754633cf8a935a3363be871423162f82e2a5bb7709bad4dd471e42ed990d0c67"
+        WORKFLOW = ".github/workflows/import-reviewed-source.yml"
+        MANIFEST = "MANIFEST_SHA256.json"
+        PAYLOADS = [f".publication/part-{number:02d}.b64" for number in range(1, 5)]
+
+
+        def require(condition, message):
+            if not condition:
+                raise RuntimeError(message)
+
+
+        def digest(data):
+            return hashlib.sha256(data).hexdigest()
+
+
+        def git(*arguments):
+            return subprocess.check_output(["git", *arguments])
+
+
+        def safe_path(name):
+            require(isinstance(name, str) and name, "Invalid archive filename")
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and path.as_posix() == name,
+                    "Noncanonical or absolute archive filename")
+            require("\\" not in name and not any(ord(c) < 32 for c in name),
+                    "Invalid archive filename characters")
+            require(not any(part in {".", "..", ".git", ".github", ".publication"}
+                            for part in path.parts), "Forbidden archive path")
+            return path
+
+
+        def check_existing_path(root, name):
+            path = root
+            components = PurePosixPath(name).parts
+            for index, component in enumerate(components):
+                path = path / component
+                require(not path.is_symlink(), f"Refusing existing symlink: {name}")
+                if path.exists():
+                    if index < len(components) - 1:
+                        require(path.is_dir(), f"Parent is not a directory: {name}")
+                    else:
+                        require(path.is_file(), f"Target is not a regular file: {name}")
+            return path
+
+
+        require(os.environ.get("GITHUB_REPOSITORY") == EXPECTED_REPOSITORY,
+                "Unexpected repository")
+        require(os.environ.get("GITHUB_REF") == "refs/heads/main", "Unexpected ref")
+        require(os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch",
+                "Manual dispatch is required")
+        root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+        require(Path.cwd().resolve() == root, "Unexpected working directory")
+        require(Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve() == root,
+                "Unexpected Git root")
+        require(git("symbolic-ref", "--short", "HEAD").decode().strip() == "main",
+                "Checkout must be on main")
+        require(not git("status", "--porcelain", "--untracked-files=all"),
+                "Checkout must be clean before import")
+
+        workflow_path = check_existing_path(root, WORKFLOW)
+        workflow_bytes = workflow_path.read_bytes()
+        tracked = set(git("ls-files", "-z").decode("utf-8").rstrip("\0").split("\0"))
+        require(WORKFLOW in tracked and set(PAYLOADS) <= tracked,
+                "Workflow and all four payload chunks must be committed first")
+        publication = root / ".publication"
+        require(publication.is_dir() and not publication.is_symlink(),
+                "Missing or unsafe publication directory")
+        require({p.relative_to(root).as_posix() for p in publication.rglob("*")}
+                == set(PAYLOADS), "Unexpected publication files")
+        encoded = bytearray()
+        for name in PAYLOADS:
+            path = check_existing_path(root, name)
+            part = path.read_bytes()
+            require(len(part) <= 230000, "Oversized payload chunk")
+            encoded.extend(part)
+        require(re.fullmatch(rb"[A-Za-z0-9+/=\r\n]+", encoded) is not None,
+                "Unexpected base64 characters")
+        archive = base64.b64decode(bytes(encoded).replace(b"\r", b"").replace(b"\n", b""),
+                                   validate=True)
+        require(digest(archive) == EXPECTED_ARCHIVE_SHA256, "Archive SHA-256 mismatch")
+        raw_tar = lzma.decompress(archive)
+        require(len(raw_tar) == 5703680, "Unexpected uncompressed archive length")
+
+        with tarfile.open(fileobj=io.BytesIO(raw_tar), mode="r:") as handle:
+            members = handle.getmembers()
+            require(len(members) == 210, "Archive must contain exactly 210 files")
+            require(len({member.name for member in members}) == 210,
+                    "Duplicate archive filenames")
+            contents = {}
+            modes = {}
+            for member in members:
+                safe_path(member.name)
+                require(member.isfile() and not member.issym() and not member.islnk(),
+                        "Only regular archive files are allowed")
+                require(member.mode in {0o644, 0o755}, "Unexpected archive file mode")
+                stream = handle.extractfile(member)
+                require(stream is not None, "Unreadable archive member")
+                contents[member.name] = stream.read()
+                modes[member.name] = member.mode
+
+        require(MANIFEST in contents, "Missing source manifest")
+        manifest = json.loads(contents[MANIFEST].decode("utf-8"))
+        require(isinstance(manifest, dict) and len(manifest) == 209,
+                "Source manifest must contain 209 entries")
+        require(MANIFEST not in manifest, "Manifest must not list itself")
+        require(set(contents) == set(manifest) | {MANIFEST},
+                "Archive contains missing or unknown files")
+        for name, expected in manifest.items():
+            safe_path(name)
+            require(isinstance(expected, str) and re.fullmatch(r"[0-9a-f]{64}", expected),
+                    "Invalid source hash")
+            require(digest(contents[name]) == expected, f"Source hash mismatch: {name}")
+        require(digest(contents["Goldbach20Complete.lean"]) == EXPECTED_LEAN_SHA256,
+                "Canonical certificate hash mismatch")
+
+        allowed = set(contents) | set(PAYLOADS) | {WORKFLOW}
+        require(tracked <= allowed, "Unexpected tracked repository files")
+        for path in root.rglob("*"):
+            relative = path.relative_to(root)
+            if relative.parts[0] == ".git":
+                continue
+            require(not path.is_symlink(), f"Unexpected checkout symlink: {relative}")
+            if path.is_file():
+                require(relative.as_posix() in allowed, f"Unexpected checkout file: {relative}")
+
+        # All payload, archive, manifest and path checks precede source writes.
+        # Existing audited files are accepted only if their bytes already match.
+        for name, data in contents.items():
+            path = check_existing_path(root, name)
+            if path.exists():
+                require(path.read_bytes() == data, f"Existing source differs: {name}")
+
+        for name, data in contents.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".goldbach20-import-",
+                                                 delete=False) as output:
+                    temporary = Path(output.name)
+                    output.write(data)
+                temporary.chmod(modes[name])
+                os.replace(temporary, path)
+            finally:
+                if temporary is not None and temporary.exists():
+                    temporary.unlink()
+            require(path.read_bytes() == data, f"Restored source differs: {name}")
+            require(path.stat().st_mode & 0o777 == modes[name], f"Wrong file mode: {name}")
+
+        require(workflow_path.read_bytes() == workflow_bytes, "Workflow unexpectedly changed")
+        git("config", "core.filemode", "true")
+        git("add", "--", *sorted(contents))
+        git("rm", "--", *PAYLOADS)
+        staged = set(filter(None, git("diff", "--cached", "--name-only", "-z")
+                            .decode("utf-8").split("\0")))
+        require(staged <= set(contents) | set(PAYLOADS), "Unexpected staged path")
+        require(WORKFLOW not in staged, "Workflow must not be changed by the bot")
+        deleted = set(filter(None, git("diff", "--cached", "--diff-filter=D", "--name-only", "-z")
+                             .decode("utf-8").split("\0")))
+        require(deleted == set(PAYLOADS), "Only payload chunks may be deleted")
+        for name, data in contents.items():
+            require(git("show", f":{name}") == data, f"Staged source differs: {name}")
+            indexed_mode = git("ls-files", "--stage", "--", name).decode().split()[0]
+            require(indexed_mode == f"{0o100000 | modes[name]:06o}", f"Wrong staged mode: {name}")
+        require(workflow_path.read_bytes() == workflow_bytes, "Workflow unexpectedly changed")
+        remaining = {p.relative_to(root).as_posix() for p in root.rglob("*")
+                     if p.is_file() and p.relative_to(root).parts[0] != ".git"}
+        require(remaining == set(contents) | {WORKFLOW}, "Unexpected final checkout files")
+
+        summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+        with summary.open("a", encoding="utf-8") as output:
+            output.write("## Reviewed Goldbach20 source import\n\n")
+            output.write("Restored **210 exact files**: all **209 manifest entries** passed SHA-256 "
+                         "verification, and the manifest itself is covered by the pinned archive hash.\n\n")
+            output.write(f"- Archive SHA-256: `{EXPECTED_ARCHIVE_SHA256}`\n")
+            output.write(f"- Complete Lean certificate SHA-256: `{EXPECTED_LEAN_SHA256}`\n")
+            output.write("- Staged file bytes and executable modes match the audited archive.\n")
+            output.write("- Deleted only the four temporary payload chunks; retained this workflow.\n")
+        print("Verified and staged all 210 reviewed files; removed four temporary payload chunks.")
+        PY_RESTORE
+    - name: Commit and publish the reviewed source
+      shell: bash
+      run: |
+        set -euo pipefail
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Import complete reviewed Goldbach20 certificate and pinned sources"
+        git push origin HEAD:main
+        python3 - <<'PY_SUMMARY'
+        import os
+        from pathlib import Path
+        import subprocess
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        url = f"https://github.com/aoeas420/goldbach20-lean/commit/{commit}"
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
+            output.write(f"- Published commit: [{commit}]({url})\n")
+        print(f"Published reviewed source at {url}")
+        PY_SUMMARY

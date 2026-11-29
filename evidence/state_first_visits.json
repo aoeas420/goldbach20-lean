@@ -1,0 +1,243 @@
+{
+  "scope": "Exact blank-start simulation, stopping at first full state coverage",
+  "state_order": "ABCDEFGHIJKLMNOPQRSU",
+  "reason": "all_twenty_states_reached",
+  "primitive_steps": 64,
+  "states_covered": 20,
+  "last_observed_stage": 4,
+  "first_visits": {
+    "A": {
+      "step": 0,
+      "head": 0,
+      "ones": [],
+      "read": 0
+    },
+    "B": {
+      "step": 53,
+      "head": -1,
+      "ones": [
+        -3,
+        -2,
+        -1,
+        1,
+        3
+      ],
+      "read": 1
+    },
+    "C": {
+      "step": 8,
+      "head": -2,
+      "ones": [
+        0,
+        1
+      ],
+      "read": 0
+    },
+    "D": {
+      "step": 11,
+      "head": 1,
+      "ones": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "read": 1
+    },
+    "E": {
+      "step": 26,
+      "head": 2,
+      "ones": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "read": 1
+    },
+    "F": {
+      "step": 35,
+      "head": -3,
+      "ones": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "read": 1
+    },
+    "G": {
+      "step": 12,
+      "head": 2,
+      "ones": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "read": 0
+    },
+    "H": {
+      "step": 13,
+      "head": 3,
+      "ones": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "read": 0
+    },
+    "I": {
+      "step": 64,
+      "head": -2,
+      "ones": [
+        -2,
+        -1,
+        0,
+        3
+      ],
+      "read": 1
+    },
+    "J": {
+      "step": 1,
+      "head": -1,
+      "ones": [
+        0
+      ],
+      "read": 0
+    },
+    "K": {
+      "step": 3,
+      "head": 1,
+      "ones": [
+        -1
+      ],
+      "read": 0
+    },
+    "L": {
+      "step": 4,
+      "head": 2,
+      "ones": [
+        -1,
+        1
+      ],
+      "read": 0
+    },
+    "M": {
+      "step": 5,
+      "head": 1,
+      "ones": [
+        -1,
+        1
+      ],
+      "read": 1
+    },
+    "N": {
+      "step": 7,
+      "head": -1,
+      "ones": [
+        -1,
+        0,
+        1
+      ],
+      "read": 1
+    },
+    "O": {
+      "step": 10,
+      "head": 0,
+      "ones": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "read": 1
+    },
+    "P": {
+      "step": 9,
+      "head": -1,
+      "ones": [
+        -2,
+        0,
+        1
+      ],
+      "read": 0
+    },
+    "Q": {
+      "step": 33,
+      "head": -5,
+      "ones": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "read": 0
+    },
+    "R": {
+      "step": 43,
+      "head": 1,
+      "ones": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        3
+      ],
+      "read": 1
+    },
+    "S": {
+      "step": 62,
+      "head": 0,
+      "ones": [
+        -2,
+        0,
+        3
+      ],
+      "read": 1
+    },
+    "U": {
+      "step": 54,
+      "head": -2,
+      "ones": [
+        -3,
+        -2,
+        -1,
+        1,
+        3
+      ],
+      "read": 1
+    }
+  },
+  "first_step_vector": [
+    0,
+    53,
+    8,
+    11,
+    26,
+    35,
+    12,
+    13,
+    64,
+    1,
+    3,
+    4,
+    5,
+    7,
+    10,
+    9,
+    33,
+    43,
+    62,
+    54
+  ]
+}

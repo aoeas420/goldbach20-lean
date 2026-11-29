@@ -1,0 +1,72 @@
+{
+  "repository": "google-deepmind/cryptids",
+  "commit": "745c4e27153c4f748f3304625e65228bec127145",
+  "source": "GitHub fetch_file at the explicit commit",
+  "files": [
+    {
+      "path": "Cryptids/Machines.lean",
+      "status": "fulfilled",
+      "git_blob_sha": "647f42a1c3b2e4528d179f912c903bd2d46eb0c7",
+      "local_git_blob_sha": "647f42a1c3b2e4528d179f912c903bd2d46eb0c7",
+      "matches": true,
+      "local_sha256": "aa9a9a675793827901c8638ba99fd06e1b13701e19165144af3807a3ae41ab44"
+    },
+    {
+      "path": "Cryptids/Goldbach21.lean",
+      "status": "fulfilled",
+      "git_blob_sha": "43d8d926044dc1225d0255c8700a73cc609289a8",
+      "local_git_blob_sha": "43d8d926044dc1225d0255c8700a73cc609289a8",
+      "matches": true,
+      "local_sha256": "db3d76c145b664ef3b6938416a57f34b517e1c3450c95f7a4e9b5fb8e96398b1"
+    },
+    {
+      "path": "Cryptids/Legendre21.lean",
+      "status": "fulfilled",
+      "git_blob_sha": "d3a8e69efc41c8741180e51f6f25b8136c88be07",
+      "local_git_blob_sha": "d3a8e69efc41c8741180e51f6f25b8136c88be07",
+      "matches": true,
+      "local_sha256": "f117f9beff0d9c3dd0f5bed60b5805962f4303ad43e8edcce81c1afb019bdb62"
+    },
+    {
+      "path": "Cryptids/Semantics/Goldbach.lean",
+      "status": "fulfilled",
+      "git_blob_sha": "7264bbde277e99bd6495d34ccebb98facfcd911a",
+      "local_git_blob_sha": "7264bbde277e99bd6495d34ccebb98facfcd911a",
+      "matches": true,
+      "local_sha256": "de1d5b33b89df3bb92bffca71a726e5e675daed5b5c5aebcd1ec31cb65486a0a"
+    },
+    {
+      "path": "Cryptids/Propositions.lean",
+      "status": "fulfilled",
+      "git_blob_sha": "cd1be5ef934470f128285cd61559eaeb8821add4",
+      "local_git_blob_sha": "cd1be5ef934470f128285cd61559eaeb8821add4",
+      "matches": true,
+      "local_sha256": "c1d277f29563e0140aca4b085699a92aca71ae3e78b3939f23ca79fc38e988c0"
+    },
+    {
+      "path": "lakefile.toml",
+      "status": "fulfilled",
+      "git_blob_sha": "fb974da0be23b48013b0162de899cf9cc3cb9984",
+      "local_git_blob_sha": "fb974da0be23b48013b0162de899cf9cc3cb9984",
+      "matches": true,
+      "local_sha256": "3369a30183108b0a31e99c6f7a17f1c503111dec4d81d848ddeae80d6afc2763"
+    },
+    {
+      "path": "lake-manifest.json",
+      "status": "fulfilled",
+      "git_blob_sha": "513527cb59ef475fc6bd4206bd2fadc616669035",
+      "local_git_blob_sha": "513527cb59ef475fc6bd4206bd2fadc616669035",
+      "matches": true,
+      "local_sha256": "4bb9288d47457931549bbeff4d0e68d9a8dbd47b063e6b72a3210b0d09311284"
+    },
+    {
+      "path": "LICENSE",
+      "status": "fulfilled",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "local_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "matches": true,
+      "local_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "all_match": true
+}

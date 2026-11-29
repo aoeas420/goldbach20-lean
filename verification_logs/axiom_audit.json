@@ -1,0 +1,48 @@
+{
+  "source_sha256": "754633cf8a935a3363be871423162f82e2a5bb7709bad4dd471e42ed990d0c67",
+  "allowed_standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "theorems": {
+    "Goldbach20Round3.Final20.verified_interface": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Goldbach20Round3.Final20.halts_iff_not_goldbach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Goldbach20Round3.Final20.not_halts_iff_goldbach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Goldbach20Round3.Final20.equivalent_to_goldbach21": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Goldbach20Round3.Final20.exactly_twenty_states": [],
+    "Goldbach20Round3.Final20.fewer_states_than_goldbach21": [],
+    "Goldbach20Round3.Final20.exists_twenty_state_machine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Goldbach20Round3.Final20.all_twenty_states_reachable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Goldbach20Round3.Final20.all_twenty_states_reachable_within_64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_scan": "passed",
+  "kernel_compilation": "passed"
+}

@@ -1,0 +1,56 @@
+Raw14 single-zero left-first outer certificate
+============================================
+
+Frozen generic source:
+  raw14_leftfirst/OuterSingleZero20.lean
+  SHA256 eb6a2bc842de83f678d758f464f6789efc1a3844b89c38e69a1d69ebffe9db6b
+
+Frozen concrete source:
+  final20/Goldbach20Outer.lean
+  SHA256 baa8601615f7e53b8d44b4ab572e5fd2e358f49dc9cd8073b37c87f230a53bb1
+
+Final successful logs:
+  raw14_leftfirst/outer_check_02.log
+  raw14_leftfirst/outer_generic_compile.log
+  final20/outer_concrete_compile_02.log
+
+The normal tape is (p+1) ones, one zero, (q+1) ones.
+H reads the first cell of the selected block. CompositeExit is E on that
+block's left zero, with both blocks restored exactly. PrimeExit is G on
+the selected block's first right zero.
+
+Exact generic results (all variables universally quantified):
+  left_prime: one primitive step from the left G exit to right H entry.
+  left_composite: E left guard, p >= 1, 2*p+7 steps to (p-1,q+1).
+  right_composite: E middle zero, left p >= 1, p+3 steps to (p-1,q+1).
+  one_to_composite: H testing 1 reaches CompositeExit in five steps.
+  zero_halts: H testing 0 has one step to O0, then no transition.
+  right_prime_merge: p+3*q+12 steps to E left guard of one block
+    with p+q+4 ones.
+  merged_split: a block with m+2 ones is split into (m,0), in 2*m+9 steps.
+  right_prime_reset: 3*p+5*q+25 steps to (p+q+2,0).
+
+The generic reset explicitly requires two left zeros and three right zeros
+to isolate an arbitrary background. In the concrete blank-background
+instance these guards are automatic and B0.cons 0 = B0 removes them.
+No unspecified or hypothetical transition is used by a concrete wrapper.
+
+Concrete namespace Goldbach20Round3.Final20 exports:
+  outer_cells
+  outer_prime_cross
+  outer_right_composite
+  outer_left_composite
+  outer_reset
+  outer_halt_zero
+  outer_one_to_composite
+
+These five outer macro wrappers exactly match SearchInterface's fields.
+The separate Goldbach20Core certificate supplies its remaining eval field.
+
+All six printed concrete macro theorems depend only on propext and
+Quot.sound. No sorryAx, native_decide, axiom declaration, primality oracle,
+bounded simulation, or assumed correctness statement is used here.
+
+This file describes the local outer certificate only. The complete
+machine equivalence requires Goldbach20Defs, Goldbach20Core,
+Goldbach20Search, and the final interface assembly owned by the root agent.

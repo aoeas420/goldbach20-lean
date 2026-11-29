@@ -1,0 +1,48 @@
+{
+  "scope": "Finite diagnostics only; formal proof remains separate",
+  "state_names": "ABCDEFGHIJKLMNOPQRSU",
+  "states": 20,
+  "cells": 40,
+  "halt_cells": [
+    "O0"
+  ],
+  "blank_start": "A on all-zero tape",
+  "bootstrap": {
+    "steps": 49,
+    "canonical": {
+      "p": 4,
+      "q": 0,
+      "right": false,
+      "origin": -3
+    }
+  },
+  "blank_simulation": {
+    "raw_steps": 163962719,
+    "canonical_entries": 754,
+    "arrived_stage": 200,
+    "successful_stages": "every even n from 4 through 198",
+    "oracle_used_in_transition_step": false
+  },
+  "macro_grid": {
+    "scope": "Finite exact-step grid diagnostics",
+    "bound": 30,
+    "cases": 1831,
+    "total_steps": 2829028,
+    "max_steps": 15408
+  },
+  "cross_checked_table_formats": [
+    "machine.txt",
+    "candidate.py",
+    "exact_validate.cpp"
+  ],
+  "files": {
+    "blank_through200.jsonl": "30043e5c44b3b9b74b34cdc05c1a9a9392a5267662057d5ade688964e4c5c33a",
+    "blank_through200.log": "dc594658e9038035580a40bdb418f4031140cb8df03eee97dfc7018169da9c3e",
+    "candidate.py": "f8a0ef5eb8088191a025c608130b6dc936f803dfda581d36dc9f86f94e677740",
+    "exact_validate.cpp": "5871fd4a5ef3dafacf2aaaba03b11566bd53f652847d41efceacc45a0a719a9b",
+    "first_exact_checks.json": "e068de23ae3f69929dc1a1051018001bf595af433a2559b62b505a4944d2d77c",
+    "grid30.json": "704ad730ea6bb81eadb0021ec1dcaa854eb73c185071271427913ccf82182425",
+    "grid30.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "machine.txt": "53cf88bf67bed5127931219e3260b6912df4d14a980e7855ad0dc59af7013633"
+  }
+}

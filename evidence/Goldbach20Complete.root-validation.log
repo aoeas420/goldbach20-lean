@@ -1,0 +1,45 @@
+'Goldbach20Round3.Core13.test_eval' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Core13.prime_interface20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Core13.prime_interface13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Core13.output13_halts' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Core13.prime_interface13_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Core13.prime_interface20_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Raw14SingleZero.tcfg6_eval' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Raw14SingleZero.raw_input_eval' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Raw14SingleZero.raw_restore_left' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Raw14SingleZero.test_eval' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.SingleZeroOuter.left_composite' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.SingleZeroOuter.right_composite' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.SingleZeroOuter.right_prime_reset' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.SingleZeroOuter.zero_halts' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.transition_embed20' depends on axioms: [propext]
+'Goldbach20Round3.Final20.machine_iff_edited20' depends on axioms: [propext]
+'Goldbach20Round3.Final20.boot49' does not depend on any axioms
+'Goldbach20Round3.Final20.boot_stage' does not depend on any axioms
+'Goldbach20Round3.Final20.outer_prime_cross' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.outer_right_composite' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.outer_left_composite' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.outer_reset' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.outer_halt_zero' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.outer_one_to_composite' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.all_test_cells' does not depend on any axioms
+'Goldbach20Round3.Final20.cfg_eval' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.cfg_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Final20.halts_iff_not_goldbach_of_interface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+machine : Machine 20 2
+'Goldbach20Round3.Final20.verified_interface' depends on axioms: [propext, Quot.sound]
+'Goldbach20Round3.Final20.halts_iff_not_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Final20.not_halts_iff_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Final20.equivalent_to_goldbach21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Final20.exactly_twenty_states' does not depend on any axioms
+'Goldbach20Round3.Final20.fewer_states_than_goldbach21' does not depend on any axioms
+'Goldbach20Round3.Final20.exists_twenty_state_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Final20.reaches_each_state_at_recorded_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Goldbach20Round3.Final20.all_twenty_states_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Goldbach20Round3.Final20.all_twenty_states_reachable_within_64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,76 @@
+{
+  "created_at_utc": "2026-11-29T17:33:12.199831+00:00",
+  "upstream_commit": "745c4e27153c4f748f3304625e65228bec127145",
+  "lean_toolchain": "leanprover/lean4:v4.35.0-rc4",
+  "sources": [
+    {
+      "source": "modules/Core13Prime.lean",
+      "sha256": "314b014c3095871bcbb1c0d7781452c3e76996b88cf82149a1163704c448ea92",
+      "lines": 798
+    },
+    {
+      "source": "modules/Raw14SingleZero.lean",
+      "sha256": "382e22521b27dc2189234887b7b34602ab47300f384f408d34466ba9725f1467",
+      "lines": 500
+    },
+    {
+      "source": "modules/OuterSingleZero20.lean",
+      "sha256": "eb6a2bc842de83f678d758f464f6789efc1a3844b89c38e69a1d69ebffe9db6b",
+      "lines": 217
+    },
+    {
+      "source": "modules/Goldbach20Defs.lean",
+      "sha256": "98d2a33e589b0b7782aa6fa11a4230209a4152acde1b4b71a2c04fb1811860dd",
+      "lines": 128
+    },
+    {
+      "source": "modules/Goldbach20Outer.lean",
+      "sha256": "baa8601615f7e53b8d44b4ab572e5fd2e358f49dc9cd8073b37c87f230a53bb1",
+      "lines": 71
+    },
+    {
+      "source": "modules/Goldbach20Core.lean",
+      "sha256": "c38e723b7ede7dfaa255f7dfddf0d01142e75f0216b797a0a55e4578738d9412",
+      "lines": 42
+    },
+    {
+      "source": "modules/Goldbach20Search.lean",
+      "sha256": "3a113e3c8bff2cf16ad1d9f4fa35075ef49bfdaf8637fbbea3231ca821f889e3",
+      "lines": 204
+    },
+    {
+      "source": "modules/Goldbach20.lean",
+      "sha256": "d72aa45b27f51289310ac0fd8980ec2ccf18a4dfe066e698b4b8d61cf8dfbd25",
+      "lines": 63
+    },
+    {
+      "source": "modules/Goldbach20Reachability.lean",
+      "sha256": "ba114141182c1e3fd0dcabce00295599dc8351b44c6c93a4fca5b7014988b1c9",
+      "lines": 39
+    }
+  ],
+  "assembled": {
+    "source": "Goldbach20Complete.lean",
+    "sha256": "754633cf8a935a3363be871423162f82e2a5bb7709bad4dd471e42ed990d0c67",
+    "lines": 2085
+  },
+  "verification": "independent complete-source Lean check passed, including reachability",
+  "checked_at_utc": "2026-11-29T17:43:41.298739+00:00",
+  "whole_source_exit_code": 0,
+  "whole_source_log_sha256": "029cb65430581f7788e2a3200c6bdd023a459d7111fbf18aa7ceb7217eb5f62b",
+  "main_theorem": "Goldbach20Round3.Final20.halts_iff_not_goldbach",
+  "main_type": "Halts machine ↔ ¬ GoldbachConjecture",
+  "machine_type": "Machine 20 2",
+  "main_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_sorry_axiom": true,
+  "custom_axioms_in_new_source": false,
+  "native_decide_in_new_source": false,
+  "all_local_proofs_rechecked_from_source_in_single_file": true,
+  "all_states_reachable_within_steps": 64,
+  "package_verify_script_exit_code": 0,
+  "package_verify_used_existing_pinned_dependency_cache": true
+}

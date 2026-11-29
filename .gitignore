@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+verification_build/
+diagnostics/exact_validate
+diagnostics/state_first_visits.json

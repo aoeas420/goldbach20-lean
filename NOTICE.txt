@@ -1,0 +1,18 @@
+Goldbach20 proof package
+
+This distribution includes and modifies Apache-2.0 material from
+https://github.com/google-deepmind/cryptids
+Pinned commit: 745c4e27153c4f748f3304625e65228bec127145
+Copyright (c) 2026 Google LLC, as stated in the upstream source.
+Original copyright and license notices are retained in the files.
+
+The explicit 20-state table, modified primality component, single-zero
+outer controller, and concrete proof assembly are additions from this
+research session (2026-11-29 UTC / 2026-11-30 UTC+08).
+The upstream source is included unmodified to make dependencies and the
+mathematical definitions reviewable. It is not an upstream endorsement
+or an upstream release of this new construction.
+
+See README_REPRODUCE.txt and the original source headers for attribution
+to the anonymous early Goldbach construction, Yijun Leng, Maxence Faldor,
+Moritz Firsching, Daniel Veljjanoski, and related work.
